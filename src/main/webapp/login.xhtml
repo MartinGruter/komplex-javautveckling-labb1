@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html">
+<f:view>
+    <h:head></h:head>
+    <h:body>
+        <h:form>
+
+            <h:inputText value="#{loginBean.username}" placeholder="username"/>
+            <h:inputText value="#{loginBean.password}" placeholder="password"/>
+            <h:commandButton value="Spara" action="#{loginBean.login()}"/>
+
+        </h:form>
+        <h:outputText id="Error" value="#{loginBean.errorMessage}"/>
+    </h:body>
+</f:view>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html">
+<f:view>
+    <h:head></h:head>
+    <h:body>
+        <h:outputText value="#{sessionBean.appUser.username}"/>
+
+
+        <div id="messages">
+        </div>
+        <h:inputText id="msg"/>
+        <button type="button" onclick="send()">Skicka meddelande</button>
+        <h:form>
+            <h:commandButton value="Log out" action="#{sessionBean.logout}"/>
+        </h:form>
+        <script>
+
+            const username = "Martin";
+
+            const socket = new WebSocket(
+                "ws://localhost:8080/socketserver/ws/chat"
+            )
+            socket.onmessage = (event) => {
+                let div = document.getElementById("messages");
+                const p = document.createElement("p");
+                p.textContent = event.data;
+                div.appendChild(p);
+            }
+
+            socket.onopen = () => {
+                console.log("Ansluten till chat-servern")
+            }
+
+            const send = () => {
+                let text = document.getElementById("msg").value;
+                socket.send(username + ": " + text);
+                document.getElementById("msg").value = "";
+            }
+
+
+        </script>
+
+    </h:body>
+</f:view>
+</html>
